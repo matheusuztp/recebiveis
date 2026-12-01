@@ -10,7 +10,7 @@ import { HealthController } from './health.controller.js';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validationSchema: envSchema }),
-    DatabaseModule,
+    DatabaseModule.forRoot({ runMigrations: true }),
     AuthModule,
     AssignorsModule,
     BatchesModule,

@@ -1,4 +1,11 @@
-import { daysBetween, parseDueDate } from './dates.js';
+import { daysBetween, parseDueDate, todayInSaoPaulo } from './dates.js';
+
+describe('todayInSaoPaulo', () => {
+  it('uses the Brasília date, not the UTC date', () => {
+    expect(todayInSaoPaulo(new Date('2027-01-01T01:30:00Z'))).toBe('2026-12-31');
+    expect(todayInSaoPaulo(new Date('2027-01-01T03:30:00Z'))).toBe('2027-01-01');
+  });
+});
 
 describe('parseDueDate', () => {
   it.each([

@@ -18,7 +18,9 @@ export const parseDueDate = (raw: string): string | undefined => {
   return isRealDate ? `${year}-${month}-${day}` : undefined;
 };
 
-export const toIsoDate = (date: Date): string => date.toISOString().slice(0, 10);
+// "Hoje" no fuso de Brasília: às 22h de 31/12 ainda é dia 31, mesmo que em UTC já seja 01/01.
+export const todayInSaoPaulo = (now: Date = new Date()): string =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(now);
 
 export const daysBetween = (fromIsoDate: string, toIsoDateValue: string): number =>
   Math.round((Date.parse(toIsoDateValue) - Date.parse(fromIsoDate)) / MS_PER_DAY);
