@@ -1,6 +1,7 @@
 import { parseBatchCsv } from './parse-batch-csv.js';
 
 const TODAY = '2026-12-01';
+const BOM = '\uFEFF';
 const HEADER = 'numero_documento;cpf_cnpj_sacado;valor;vencimento';
 
 const csv = (...lines: string[]) => [HEADER, ...lines].join('\n');
@@ -79,7 +80,7 @@ describe('parseBatchCsv', () => {
 
   it('accepts a header with different case and a UTF-8 BOM', () => {
     const content =
-      '﻿NUMERO_DOCUMENTO;CPF_CNPJ_SACADO;Valor;Vencimento\nA;11222333000181;10,00;31/12/2026';
+      BOM + 'NUMERO_DOCUMENTO;CPF_CNPJ_SACADO;Valor;Vencimento\nA;11222333000181;10,00;31/12/2026';
 
     expect(parseBatchCsv(content, TODAY).rows).toHaveLength(1);
   });
