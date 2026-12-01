@@ -14,4 +14,5 @@ export const StatusBadge = ({ status }: { status: BatchStatus }) => {
   );
 };
 
-export const isInProgress = (status: BatchStatus) => status === 'pending' || status === 'processing';
+export const isInProgress = (status: BatchStatus) =>
+  status === 'pending' || status === 'processing';

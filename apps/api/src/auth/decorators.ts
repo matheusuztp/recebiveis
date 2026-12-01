@@ -10,8 +10,10 @@ export const IS_PUBLIC = 'isPublic';
 
 export const Public = () => SetMetadata(IS_PUBLIC, true);
 
-export const CurrentUser = createParamDecorator((_: unknown, context: ExecutionContext): AuthUser => {
-  const { user } = context.switchToHttp().getRequest<AuthenticatedRequest>();
-  if (!user) throw new UnauthorizedException();
-  return user;
-});
+export const CurrentUser = createParamDecorator(
+  (_: unknown, context: ExecutionContext): AuthUser => {
+    const { user } = context.switchToHttp().getRequest<AuthenticatedRequest>();
+    if (!user) throw new UnauthorizedException();
+    return user;
+  },
+);

@@ -19,7 +19,9 @@ export class CreateBatches1764590600000 implements MigrationInterface {
         processed_at timestamptz
       )
     `);
-    await queryRunner.query('CREATE INDEX batches_assignor_idx ON batches (assignor_id, created_at DESC)');
+    await queryRunner.query(
+      'CREATE INDEX batches_assignor_idx ON batches (assignor_id, created_at DESC)',
+    );
 
     await queryRunner.query(`
       CREATE TABLE receivables (

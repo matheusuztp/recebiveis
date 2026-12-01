@@ -4,9 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { apiFetch, errorMessage } from '@/lib/api';
 
 export type ResourceState<T> =
-  | { status: 'loading' }
-  | { status: 'error'; error: string }
-  | { status: 'success'; data: T };
+  { status: 'loading' } | { status: 'error'; error: string } | { status: 'success'; data: T };
 
 /**
  * Busca um recurso da API ao montar e expõe `reload` para buscar de novo.

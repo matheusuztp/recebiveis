@@ -42,7 +42,14 @@ export default function LoginPage() {
       <h1 className="text-2xl font-semibold">{isLogin ? 'Entrar' : 'Criar conta'}</h1>
       <Card>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <Field label="E-mail" id="email" name="email" type="email" required autoComplete="email" />
+          <Field
+            label="E-mail"
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+          />
           <Field
             label="Senha"
             id="password"

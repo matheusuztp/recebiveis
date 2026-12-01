@@ -18,7 +18,8 @@ export default function AssignorPage() {
   const batches = useApiResource<Batch[]>(`/assignors/${id}/batches`);
 
   const hasBatchInProgress =
-    batches.state.status === 'success' && batches.state.data.some(({ status }) => isInProgress(status));
+    batches.state.status === 'success' &&
+    batches.state.data.some(({ status }) => isInProgress(status));
   usePolling(batches.reload, 1500, hasBatchInProgress);
 
   return (

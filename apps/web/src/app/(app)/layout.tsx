@@ -26,7 +26,11 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <Link href="/assignors" className="font-semibold">
             Recebíveis
           </Link>
-          <button type="button" onClick={clearToken} className="text-sm text-zinc-600 hover:text-zinc-900">
+          <button
+            type="button"
+            onClick={clearToken}
+            className="text-sm text-zinc-600 hover:text-zinc-900"
+          >
             Sair
           </button>
         </div>
