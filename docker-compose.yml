@@ -1,3 +1,14 @@
+# Tudo:              docker compose up --build
+# Só a infra (dev):  docker compose up -d postgres rabbitmq
+
+x-api-env: &api-env
+  DATABASE_URL: postgres://recebiveis:recebiveis@postgres:5432/recebiveis
+  RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+  # Segredo só para rodar localmente; em produção vem de um cofre de segredos.
+  JWT_SECRET: segredo-local-de-desenvolvimento-com-32-chars
+  WEB_ORIGIN: http://localhost:3000
+  MONTHLY_DISCOUNT_RATE: '0.02'
+
 services:
   postgres:
     image: postgres:17-alpine
@@ -23,6 +34,45 @@ services:
       test: ['CMD', 'rabbitmq-diagnostics', '-q', 'ping']
       interval: 10s
       retries: 10
+
+  api:
+    image: recebiveis-api
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment: *api-env
+    ports:
+      - '3001:3001'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:3001/health']
+      interval: 5s
+      retries: 20
+
+  worker:
+    # Mesma imagem da API, outro processo.
+    image: recebiveis-api
+    command: ['node', 'dist/worker.js']
+    environment: *api-env
+    depends_on:
+      # A API roda as migrations; o worker só sobe depois dela.
+      api:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3001
+    ports:
+      - '3000:3000'
+    depends_on:
+      - api
 
 volumes:
   pgdata:
